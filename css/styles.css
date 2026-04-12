@@ -8,6 +8,7 @@
 
 body {
     background: #fff;
+    height: 2000px;
 }
 
 /* Header */
@@ -19,6 +20,7 @@ body {
     background: #957a9d;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     z-index: 1000;
+    transition: 0.4s ease;
 }
 
 /* Contenedor */
@@ -69,9 +71,106 @@ body {
     color: #c3aec9;
 }
 
+/* Hamburguesa */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 4px;
+    transition: .3s;
+}
+
+/* Inicio */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.7)),
+        url('../img/inicio.jpeg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #957a9d;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c3aec9;
+}
+
+/* WhatsApp */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    z-index: 1000;
+}
+
+.whatsapp img {
+    width: 100%;
+}
+
 /* Responsive */
 @media (max-width:768px) {
     .menu {
         display: none;
     }
+}
+
+/* Responsive Hamburguesa */
+@media (max-width:768px) {
+    .menu {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #957a9d;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        display: none;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* Animación scrolled */
+.header.scrolled {
+    background: rgb(205, 56, 56);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: .3s;
 }
