@@ -140,4 +140,84 @@ Autor: JayOsorioWeb
         });
     }
 
+    /** Testimoniales */
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const form = document.getElementById("form-testimonio");
+        const container = document.getElementById("testimonios-container");
+
+        // Cargar testimonios
+        cargarTestimonios();
+
+        form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const mensaje = document.getElementById("mensaje").value;
+
+    const fecha = new Date().toLocaleDateString("es-CO", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    agregarTestimonio(nombre, mensaje, fecha);
+    guardarTestimonio(nombre, mensaje, fecha);
+
+    form.reset();
+
+});
+
+        // Agregar al HTML
+        function agregarTestimonio(nombre, mensaje, fecha) {
+
+            const nuevoTestimonio = document.createElement("div");
+            nuevoTestimonio.classList.add("testimonio");
+
+            nuevoTestimonio.innerHTML = `
+        <p>"${mensaje}"</p>
+        <h4>${nombre}</h4>
+        <span class="fecha">${fecha}</span>
+    `;
+
+            container.appendChild(nuevoTestimonio);
+
+        }
+
+        // Guardar LocalStorage
+        function guardarTestimonio(nombre, mensaje, fecha) {
+
+            let testimonios = JSON.parse(localStorage.getItem("testimonios")) || [];
+
+            testimonios.push({
+                nombre,
+                mensaje,
+                fecha
+            });
+
+            localStorage.setItem("testimonios", JSON.stringify(testimonios));
+
+        }
+
+        // Cargar testimonios
+        function cargarTestimonios() {
+
+            let testimonios = JSON.parse(localStorage.getItem("testimonios")) || [];
+
+            testimonios.forEach(function (testimonio) {
+
+                agregarTestimonio(
+                    testimonio.nombre,
+                    testimonio.mensaje,
+                    testimonio.fecha
+                );
+
+            });
+
+        }
+
+    });
+
 })();
+
