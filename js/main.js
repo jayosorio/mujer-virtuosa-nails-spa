@@ -4,6 +4,7 @@ Mujer Virtuosa Nails Spa
 Archivo principal
 Autor: JayOsorioWeb
 */
+
 (function () {
 
     document.addEventListener("DOMContentLoaded", init);
@@ -16,7 +17,14 @@ Autor: JayOsorioWeb
         scrollAnimation();
         Modal();
         Inteligente();
+        subir();
     }
+
+    /** Animacion Secciones */
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
 
     /* Menu Hamburguesa*/
     function hamburger() {
@@ -149,25 +157,25 @@ Autor: JayOsorioWeb
         // Cargar testimonios
         cargarTestimonios();
 
-        form.addEventListener("submit", function(e){
+        form.addEventListener("submit", function (e) {
 
-    e.preventDefault();
+            e.preventDefault();
 
-    const nombre = document.getElementById("nombre").value;
-    const mensaje = document.getElementById("mensaje").value;
+            const nombre = document.getElementById("nombre").value;
+            const mensaje = document.getElementById("mensaje").value;
 
-    const fecha = new Date().toLocaleDateString("es-CO", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-    });
+            const fecha = new Date().toLocaleDateString("es-CO", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
 
-    agregarTestimonio(nombre, mensaje, fecha);
-    guardarTestimonio(nombre, mensaje, fecha);
+            agregarTestimonio(nombre, mensaje, fecha);
+            guardarTestimonio(nombre, mensaje, fecha);
 
-    form.reset();
+            form.reset();
 
-});
+        });
 
         // Agregar al HTML
         function agregarTestimonio(nombre, mensaje, fecha) {
@@ -218,6 +226,26 @@ Autor: JayOsorioWeb
         }
 
     });
+
+
+    function subir() {
+        const btnArriba = document.getElementById("btnArriba");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                btnArriba.style.display = "block";
+            } else {
+                btnArriba.style.display = "none";
+            }
+        });
+
+        btnArriba.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
 
 })();
 
