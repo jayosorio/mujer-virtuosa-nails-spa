@@ -15,6 +15,7 @@ Autor: JayOsorioWeb
         activeMenu();
         scrollAnimation();
         Modal();
+        Inteligente();
     }
 
     /* Menu Hamburguesa*/
@@ -80,7 +81,7 @@ Autor: JayOsorioWeb
         const cerrar = document.getElementById('cerrar');
         const anterior = document.getElementById('anterior');
         const siguiente = document.getElementById('siguiente');
-        
+
         let indice = 0;
 
         imagenes.forEach((img, i) => {
@@ -109,6 +110,33 @@ Autor: JayOsorioWeb
                 indice = imagenes.length - 1;
             }
             modalImg.src = imagenes[indice].src;
+        });
+    }
+
+    // Header Inteligente
+    function Inteligente() {
+        let lastScroll = 0;
+        const header = document.querySelector("header");
+
+        window.addEventListener("scroll", () => {
+
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                header.classList.remove("header-hidden");
+                return;
+            }
+
+            if (currentScroll > lastScroll && !header.classList.contains("header-hidden")) {
+                // Scroll hacia abajo
+                header.classList.add("header-hidden");
+
+            } else if (currentScroll < lastScroll && header.classList.contains("header-hidden")) {
+                // Scroll hacia arriba
+                header.classList.remove("header-hidden");
+            }
+
+            lastScroll = currentScroll;
         });
     }
 
