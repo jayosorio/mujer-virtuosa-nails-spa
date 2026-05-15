@@ -38,15 +38,15 @@ body {
 
 /* Logo */
 .logo {
-    width: 120px;
-    height: 80px;
+    width: 100px;
+    height: 70px;
     position: relative;
 }
 
 .logo img {
     position: absolute;
-    width: 210px;
-    top: -25px;
+    width: 110px;
+    top: -10px;
     transition: 0.3s;
 }
 
@@ -178,6 +178,12 @@ body {
 .servicio p {
     padding: 0 20px 20px;
     color: #fff;
+}
+
+@media(max-width:768px) {
+    .servicio:hover {
+        transform: translateY(-5px);
+    }
 }
 
 /* Conoceme */
@@ -478,6 +484,14 @@ body {
     color: #999;
 }
 
+@media (max-width:768px) {
+
+    .formulario-testimonio input,
+    .formulario-testimonio textarea {
+        width: 90%;
+    }
+}
+
 /* Contacto */
 .contacto {
     padding: 80px 0;
@@ -559,6 +573,7 @@ body {
     color: #957a9d;
     border-radius: 25px;
     text-decoration: none;
+    border: 1px solid #957a9d;
     transition: .3s;
 }
 
@@ -596,9 +611,15 @@ body {
 }
 
 .footer-logo {
-    width: 200px;
-    /* margin-bottom: 10px; */
+    width: 150px;
 }
+
+@media(max-width:768px) {
+    .footer-logo {
+        margin-left: 90px;
+    }
+}
+
 
 .footer-col h3 {
     margin-left: 20px;
@@ -661,6 +682,7 @@ body {
 
 .fa-instagram {
     color: #E63946;
+    text-align: center;
 }
 
 .footer-bottom {
@@ -732,7 +754,7 @@ body {
 }
 
 .whatsapp-float i {
-color: #fff;
+    color: #fff;
 }
 
 .whatsapp-float:hover {

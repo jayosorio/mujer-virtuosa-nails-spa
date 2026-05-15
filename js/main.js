@@ -26,13 +26,24 @@ Autor: JayOsorioWeb
         once: true
     });
 
-    /* Menu Hamburguesa*/
+    /* Menu Hamburguesa */
     function hamburger() {
         const hamburger = document.querySelector(".hamburger");
         const menu = document.querySelector(".menu");
+        const links = document.querySelectorAll(".menu a");
+
         if (!hamburger || !menu) return;
+
+        // Abrir y cerrar menú
         hamburger.addEventListener("click", () => {
             menu.classList.toggle("active");
+        });
+
+        // Cerrar menú al seleccionar un link
+        links.forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("active");
+            });
         });
     }
 
